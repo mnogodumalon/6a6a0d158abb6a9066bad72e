@@ -1,0 +1,34 @@
+{
+  "entities": {
+    "Mitarbeiter": {
+      "placeholders_set": 7,
+      "defaults_keys": ["eintrittsdatum", "beschaeftigungsart"],
+      "computed_keys": [],
+      "reason": "Stammdaten-Verwaltung, keine berechenbaren Felder. Eintrittsdatum mit Heute-Default, Beschäftigungsart mit Vollzeit-Default für typischen Eintritt."
+    },
+    "Anlagen": {
+      "placeholders_set": 8,
+      "defaults_keys": ["anlage_typ"],
+      "computed_keys": [],
+      "reason": "Infrastruktur-Asset-Katalog mit Ortsangaben. Typ-Lookup mit Grünanlage-Default (häufigster Typ). Keine Kosten- oder Dauer-Berechnungen."
+    },
+    "Geräte": {
+      "placeholders_set": 9,
+      "defaults_keys": ["status"],
+      "computed_keys": [],
+      "reason": "Geräte-Inventar mit Wartungsdaten. Service-Termine sind dokumentarisch, Baujahr nicht kalkulatorisch. Status-Lookup mit Verfügbar-Default."
+    },
+    "Mängelmelder": {
+      "placeholders_set": 15,
+      "defaults_keys": ["meldedatum", "prioritaet", "status_meldung"],
+      "computed_keys": [],
+      "reason": "Public-Facing Mangel-Erfassungsformular mit Kontaktdaten. Meldedatum mit Heute-Default, Priorität/Status mit Neu-/Mittel-Defaults. Keine Kosten oder Mengen."
+    },
+    "Einsätze": {
+      "placeholders_set": 10,
+      "defaults_keys": ["einsatzdatum", "status_einsatz"],
+      "computed_keys": [],
+      "reason": "Operativer Arbeitseinsatz mit Zeitstempel und Multiplle-Applookups (Geräte, Mitarbeiter). Einsatzdatum mit Heute+Uhrzeit-Default, Status mit Geplant-Default. Keine Kostenkalkulation (Dauer bleibt manuell)."
+    }
+  }
+}

@@ -1,0 +1,10 @@
+- Mitarbeiter (mitarbeiter): vorname[string/text], nachname[string/text], personalnummer[string/text], telefon[string/tel], email[string/email], funktion[lookup/select], beschaeftigungsart[lookup/radio], eintrittsdatum[date/date], notizen[string/textarea]
+- Anlagen (anlagen): anlage_name[string/text], anlage_typ[lookup/select], zustaendiger_bereich[string/text], strasse[string/text], hausnummer[string/text], plz[string/text], ort[string/text], geo[geo], beschreibung[string/textarea], foto_anlage[file]
+- Geräte (geraete): bezeichnung[string/text], geraetetyp[lookup/select], inventarnummer[string/text], hersteller[string/text], modell[string/text], baujahr[number], letzter_service[date/date], naechster_service[date/date], status[lookup/radio], notizen_geraet[string/textarea]
+- Mängelmelder (maengelmelder): titel[string/text], beschreibung_mangel[string/textarea], kategorie[lookup/select], prioritaet[lookup/radio], anlage[applookup/select], mangel_strasse[string/text], mangel_hausnummer[string/text], mangel_plz[string/text], mangel_ort[string/text], foto_mangel[file], melder_vorname[string/text], melder_nachname[string/text], melder_telefon[string/tel], melder_email[string/email], meldedatum[date/date], status_meldung[lookup/select]
+  → anlage links to app_id 6a6a0ce71785fd359c209842
+- Einsätze (einsaetze): einsatz_titel[string/text], einsatz_beschreibung[string/textarea], einsatzdatum[date/datetimeminute], dauer_stunden[number], meldung[applookup/select], anlage[applookup/select], geraete[multipleapplookup/select], mitarbeiter[multipleapplookup/select], status_einsatz[lookup/select], abschlussbericht[string/textarea], foto_einsatz[file]
+  → meldung links to app_id 6a6a0ce8bbf3e1317013b6e1
+  → anlage links to app_id 6a6a0ce71785fd359c209842
+  → geraete links to app_id 6a6a0ce8e2613a3af3ea35e2
+  → mitarbeiter links to app_id 6a6a0cde40dea5f2990047e2

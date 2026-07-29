@@ -1,0 +1,62 @@
+{
+  "MitarbeiterDialog.tsx": {
+    "vorname": "z. B. Max",
+    "nachname": "z. B. Müller",
+    "personalnummer": "z. B. MA-2026-001",
+    "email": "z. B. max.mueller@bauhof.de",
+    "funktion": "Wähle eine Funktion",
+    "eintrittsdatum": "Wann tritt der Mitarbeiter ein?",
+    "notizen": "Besonderheiten, Qualifikationen, Notizen..."
+  },
+  "AnlagenDialog.tsx": {
+    "anlage_name": "z. B. Spielplatz Nord",
+    "anlage_typ": "Wähle einen Typ",
+    "zustaendiger_bereich": "z. B. Parkbereich Mitte",
+    "strasse": "z. B. Hauptstraße",
+    "hausnummer": "z. B. 42",
+    "plz": "z. B. 10115",
+    "ort": "z. B. Berlin",
+    "beschreibung": "Lage, Ausstattung, Besonderheiten..."
+  },
+  "GeraeteDialog.tsx": {
+    "bezeichnung": "z. B. Kehrmaschine KM-15",
+    "geraetetyp": "Wähle einen Typ",
+    "inventarnummer": "z. B. INV-2025-047",
+    "hersteller": "z. B. Kärcher",
+    "modell": "z. B. KM 150",
+    "baujahr": "z. B. 2020",
+    "letzter_service": "Datum des letzten Service",
+    "naechster_service": "Geplantes Service-Datum",
+    "status": "Verfügbarkeitsstatus wählen",
+    "notizen_geraet": "Wartungshistorie, Mängel, Noten..."
+  },
+  "MaengelmelderDialog.tsx": {
+    "titel": "z. B. Bankkreis beschädigt",
+    "beschreibung_mangel": "Genaue Beschreibung des Mangels, Ursache, Auswirkungen...",
+    "kategorie": "Art des Mangels wählen",
+    "prioritaet": "Wie dringend ist der Mangel?",
+    "anlage": "Welche Anlage ist betroffen?",
+    "mangel_strasse": "z. B. Parkstraße",
+    "mangel_hausnummer": "z. B. 18",
+    "mangel_plz": "z. B. 10115",
+    "mangel_ort": "z. B. Berlin",
+    "melder_vorname": "z. B. Anna",
+    "melder_nachname": "z. B. Schmidt",
+    "melder_telefon": "z. B. 030 123456",
+    "melder_email": "z. B. anna@example.com",
+    "meldedatum": "Wann wurde der Mangel gemeldet?",
+    "status_meldung": "Aktueller Bearbeitungsstatus"
+  },
+  "EinsaetzeDialog.tsx": {
+    "einsatz_titel": "z. B. Reparatur Spielplatz Nord",
+    "einsatz_beschreibung": "Ziel, Schritte, besondere Herausforderungen...",
+    "einsatzdatum": "Wann und um wie viel Uhr?",
+    "dauer_stunden": "z. B. 4",
+    "meldung": "Welche Meldung wird bearbeitet?",
+    "anlage": "Wo findet der Einsatz statt?",
+    "geraete": "Welche Geräte werden benötigt?",
+    "mitarbeiter": "Welche Mitarbeiter sind beteiligt?",
+    "status_einsatz": "Status des Einsatzes",
+    "abschlussbericht": "Ergebnis, durchgeführte Maßnahmen, Besonderheiten..."
+  }
+}
