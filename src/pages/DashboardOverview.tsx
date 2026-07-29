@@ -86,6 +86,27 @@ export default function DashboardOverview() {
   const [einsatzDefaults, setEinsatzDefaults] = useState<EinsaetzeDialogDefaults | undefined>();
   const [editEinsatz, setEditEinsatz] = useState<Einsaetze | null>(null);
 
+  // --- Advance Einsatz status ---
+  const advanceEinsatz = useCallback(async (e: Einsaetze) => {
+    const cur = lookupKey(e.fields.status_einsatz);
+    const next = cur === 'geplant' ? 'in_durchfuehrung' : cur === 'in_durchfuehrung' ? 'abgeschlossen' : null;
+    if (!next) return;
+    const nextLabel = LOOKUP_OPTIONS['einsaetze']?.['status_einsatz']?.find(o => o.key === next)?.label ?? next;
+    const snap = e.fields.status_einsatz;
+    setEinsaetze(prev =>
+      prev.map(x => x.record_id === e.record_id ? { ...x, fields: { ...x.fields, status_einsatz: { key: next, label: nextLabel } } } : x)
+    );
+    undoToast(`Einsatz auf „${nextLabel}" gesetzt`, async () => {
+      setEinsaetze(prev =>
+        prev.map(x => x.record_id === e.record_id ? { ...x, fields: { ...x.fields, status_einsatz: snap } } : x)
+      );
+      try { await LivingAppsService.updateEinsaetzeEntry(e.record_id, { status_einsatz: snap ? (typeof snap === 'object' ? snap.key : snap) : undefined }); } catch { fetchAll(); }
+    });
+    try {
+      await LivingAppsService.updateEinsaetzeEntry(e.record_id, { status_einsatz: next });
+    } catch { fetchAll(); }
+  }, [setEinsaetze, fetchAll]);
+
   if (loading) return <DashboardSkeleton />;
   if (error) return <DashboardError error={error} onRetry={fetchAll} />;
 
@@ -150,27 +171,6 @@ export default function DashboardOverview() {
       fetchAll();
     }
   };
-
-  // --- Advance Einsatz status ---
-  const advanceEinsatz = useCallback(async (e: Einsaetze) => {
-    const cur = lookupKey(e.fields.status_einsatz);
-    const next = cur === 'geplant' ? 'in_durchfuehrung' : cur === 'in_durchfuehrung' ? 'abgeschlossen' : null;
-    if (!next) return;
-    const nextLabel = LOOKUP_OPTIONS['einsaetze']?.['status_einsatz']?.find(o => o.key === next)?.label ?? next;
-    const snap = e.fields.status_einsatz;
-    setEinsaetze(prev =>
-      prev.map(x => x.record_id === e.record_id ? { ...x, fields: { ...x.fields, status_einsatz: { key: next, label: nextLabel } } } : x)
-    );
-    undoToast(`Einsatz auf „${nextLabel}" gesetzt`, async () => {
-      setEinsaetze(prev =>
-        prev.map(x => x.record_id === e.record_id ? { ...x, fields: { ...x.fields, status_einsatz: snap } } : x)
-      );
-      try { await LivingAppsService.updateEinsaetzeEntry(e.record_id, { status_einsatz: snap ? (typeof snap === 'object' ? snap.key : snap) : undefined }); } catch { fetchAll(); }
-    });
-    try {
-      await LivingAppsService.updateEinsaetzeEntry(e.record_id, { status_einsatz: next });
-    } catch { fetchAll(); }
-  }, [setEinsaetze, fetchAll]);
 
   // --- Kanban cards ---
   const kanbanCards = useMemo<KanbanCard[]>(() =>
